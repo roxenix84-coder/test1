@@ -1,0 +1,36 @@
+{
+  "name": "rispl-next-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "predev": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
+    "start": "next start",
+    "prestart": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint . --ext .ts,.tsx,.mjs",
+    "type-check": "tsc --noEmit",
+    "migrate": "node scripts/migrate.mjs",
+    "test:api": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "eslint": "^8.57.1",
+    "typescript": "^5.9.3"
+  }
+}
